@@ -12,6 +12,9 @@ $$('[data-write]').forEach(a=>a.onclick=e=>{if(a.dataset.write=='gm'&&!matchMedi
 const show=d=>{d.showModal();document.body.classList.add('still')}
 $$('dialog').forEach(d=>{d.onclick=e=>{if(e.target==d)d.close()};d.onclose=()=>document.body.classList.remove('still')})
 $$('[data-store]').forEach(b=>b.onclick=()=>{const d=$('#store'),a=b.dataset.store=='a';$('h2',d).textContent=a?L.d2:L.d1;$('.dp',d).textContent=a?L.d2p:L.d1p;show(d)})
+// the ticket: the stub comes off, then the window opens; closed again, the ticket is whole
+$$('[data-pass]').forEach(b=>b.onclick=()=>{if(b.classList.contains('torn'))return;const d=$('#store');$('h2',d).textContent=L.d1;$('.dp',d).textContent=L.d1p
+  b.classList.add('torn');setTimeout(()=>{show(d);d.addEventListener('close',()=>b.classList.remove('torn'),{once:true})},calm?0:760)})
 $$('[data-open]').forEach(b=>b.onclick=()=>{const d=$('#write'),a=$('textarea',d);a.value=L['t_'+b.dataset.open];show(d);if(!phone.matches){a.focus();a.setSelectionRange(a.value.length,a.value.length)}})
 // the newsletter
 $$('.kit').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const m=$('.msg',f),b=$('button',f);b.disabled=true
